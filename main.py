@@ -10,13 +10,22 @@ import os
 import sys
 
 ENTRY = (
-    "Hi, this is Dad, calling Tuesday at 6:42 p.m. Got your text. "
-    "Check your tire pressure before Friday, and call me back at "
-    "this number. Thank you. Beep."
+    "Hi, this is Dad. It's 6:42 and I'm talking to the phone like "
+    "it's an answering machine. Proud of you. Don't tell your mother "
+    "I said it first. Beep."
 )
 
 
+def validate(entry: str) -> None:
+    """Self-check the bounty format before writing anything."""
+    assert 1 <= len(entry) <= 160, f"entry length {len(entry)} out of range"
+    assert "\n" not in entry and "\r" not in entry, "entry must be one line"
+    assert entry == entry.strip(), "entry must not have surrounding whitespace"
+    entry.encode("utf-8")  # must be valid UTF-8 text
+
+
 def main() -> None:
+    validate(ENTRY)
     output_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(parent, exist_ok=True)
